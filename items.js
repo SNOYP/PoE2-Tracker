@@ -10,8 +10,8 @@ ranger:{w:['Bow'],o:['Quiver'],d:'уклонение',want:'урон от мол
 mercenary:{w:['Crossbow'],o:null,d:'броня и уклонение',want:'физический урон и урон от холода',atk:1},
 warrior:{w:['One Hand Mace'],o:SH,d:'броня',want:'броня на щите и физический урон',atk:1},
 witch:{w:['Sceptre','Wand','Staff'],o:['Focus',...SH],d:'энергетический щит',want:'дух и уровень умений приспешников'},
-shadow:{w:['TrapTool'],o:null,d:'уклонение и энергетический щит',want:'урон от холода и урон ловушек'},
-huntress:{w:['Spear'],o:['Buckler'],d:'уклонение',want:'урон от молнии и скорость атаки',atk:1},
+shadow:{w:['TrapTool','Dagger'],o:null,d:'уклонение и энергетический щит',want:'урон от холода и урон ловушек'},
+huntress:{w:['Spear'],o:['Buckler'],d:'уклонение',want:'меткость и урон от молнии',atk:1},
 monk:{w:['Warstaff'],o:null,d:'уклонение и энергетический щит',want:'урон от холода и скорость атаки',atk:1},
 sorceress:{w:['Wand','Staff'],o:['Focus'],d:'энергетический щит',want:'урон от чар и уровень умений молнии'},
 druid:{w:['Staff','Wand','Talisman'],o:null,d:'броня и энергетический щит',want:'урон от чар и урон от огня'},
@@ -23,9 +23,9 @@ function parseItem(raw){
   const h=secs[0],ri=h.findIndex(l=>/^(Редкость|Rarity): /.test(l));if(ri<0)return null;
   const rt=h[ri].split(': ')[1],r=/Уник|Uniq/i.test(rt)?3:/Редк|Rare/i.test(rt)?2:/Волш|Magic/i.test(rt)?1:/Обыч|Normal/i.test(rt)?0:-1;if(r<0)return null;
   const names=h.slice(ri+1).filter(l=>!/не можете использовать|cannot use/i.test(l)),full=names.join(' ').toLowerCase();
-  let cat='',best=0;for(const c in BASES)for(const b of BASES[c])if(b.length>best&&full.includes(b)){cat=c;best=b.length}
+  let cat='',best=0,bn='';for(const c in BASES)for(const b of BASES[c])if(b.length>best&&full.includes(b)){cat=c;best=b.length;bn=b}
   if(!cat)return null;
-  const it={raw:L.join('\n'),r,cat,name:names[0]||'Предмет',base:names[1]||'',ph:0,el:0,aps:0,crit:0,arm:0,ev:0,es:0,req:0,il:0,mods:[],st:{life:0,mana:0,spirit:0,ms:0,as:0,fire:0,cold:0,light:0,chaos:0,flat:0},un:false};
+  const it={raw:L.join('\n'),r,cat,bn,name:names[0]||'Предмет',base:names[1]||'',ph:0,el:0,aps:0,crit:0,arm:0,ev:0,es:0,req:0,il:0,mods:[],st:{life:0,mana:0,spirit:0,ms:0,as:0,fire:0,cold:0,light:0,chaos:0,flat:0},un:false};
   let after=false;const n=s=>+String(s).replace(',','.');
   secs.slice(1).forEach(sec=>{let got=false;sec.forEach(l=>{let m;
     if(m=l.match(/^(?:Физический урон|Physical Damage): (.+)/))it.ph+=rng(m[1]);

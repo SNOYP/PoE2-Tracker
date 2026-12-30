@@ -1,8 +1,18 @@
+Paintings in img/ (public domain)
+act1: Caspar David Friedrich, The Abbey in the Oakwood, 1809-1810 (Wikimedia Commons)
+act2, act5, act6: John Martin, The Great Day of His Wrath, 1851-1853, details (Wikimedia Commons)
+act3: Frederic Edwin Church, Heart of the Andes, 1859 (The Metropolitan Museum of Art, Open Access)
+act4: Arnold Bocklin, Island of the Dead, 1880 (The Metropolitan Museum of Art, Open Access)
+
+Icons in icons.js: game-icons.net, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+
+Skill gem and item pictures load from web.poecdn.com and belong to Grinding Gear Games.
+
+Fonts: Forum, Alegreya Sans - SIL Open Font License 1.1
+
 PeerJS 1.5.4 - vendor/peerjs.min.js, license in vendor/peerjs-LICENSE.txt
 
-JetBrains Mono - fonts/, SIL Open Font License 1.1, https://github.com/JetBrains/JetBrainsMono
-
-Exiled Exchange 2 - item base names in bases.js, https://github.com/Kvan7/Exiled-Exchange-2
+Exiled Exchange 2 - item names and picture links in bases.js, icons.js, item-icons.json: https://github.com/Kvan7/Exiled-Exchange-2
 
 MIT License
 

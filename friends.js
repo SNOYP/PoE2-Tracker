@@ -24,7 +24,7 @@ const Net={peer:null,conns:{},state:'off',timer:0,
 
 const bits=(a,n)=>{let o='';for(let i=0;i<n;i+=4){let v=0;for(let j=0;j<4;j++)if(a.includes(i+j))v|=1<<j;o+=v.toString(16)}return o};
 const unbits=(h,n)=>[...String(h).slice(0,80)].flatMap((c,i)=>[0,1,2,3].filter(j=>parseInt(c,16)>>j&1).map(j=>i*4+j)).filter(i=>i<n);
-function pack(){const eq=gear();return{name:S.name||'Без имени',cls:S.cls,lvl:S.lvl,z:bits(S.z,Z.length),b:bits(S.b,B.length),at:S.at,upd:S.upd,eq:Object.entries(eq).map(([s,i])=>[s,i.name,i.r,sub(i)])}}
-function clean(d){if(!d||!CL[d.cls])return null;return{name:String(d.name||'Без имени').slice(0,24),cls:d.cls,lvl:Math.min(100,Math.max(1,parseInt(d.lvl)||1)),z:unbits(d.z,Z.length),b:unbits(d.b,B.length),at:Z[d.at]?+d.at:-1,upd:+d.upd||0,eq:(Array.isArray(d.eq)?d.eq:[]).slice(0,12).filter(e=>Array.isArray(e)&&SLOT[e[0]]).map(e=>[e[0],String(e[1]).slice(0,60),[0,1,2,3].includes(e[2])?e[2]:0,String(e[3]).slice(0,60)])}}
+function pack(){const eq=gear();return{name:S.name||'Без имени',cls:S.cls,lvl:S.lvl,z:bits(S.z,Z.length),b:bits(S.b,B.length),at:S.at,upd:S.upd,eq:Object.entries(eq).map(([s,i])=>[s,i.name,i.r,sub(i),i.bn])}}
+function clean(d){if(!d||!CL[d.cls])return null;return{name:String(d.name||'Без имени').slice(0,24),cls:d.cls,lvl:Math.min(100,Math.max(1,parseInt(d.lvl)||1)),z:unbits(d.z,Z.length),b:unbits(d.b,B.length),at:Z[d.at]?+d.at:-1,upd:+d.upd||0,eq:(Array.isArray(d.eq)?d.eq:[]).slice(0,12).filter(e=>Array.isArray(e)&&SLOT[e[0]]).map(e=>[e[0],String(e[1]).slice(0,60),[0,1,2,3].includes(e[2])?e[2]:0,String(e[3]).slice(0,60),String(e[4]||'').slice(0,60)])}}
 // Снимок прогресса из первой версии трекера (код POE1...)
 function decSnap(t){const m=String(t).match(/POE1\.([A-Za-z0-9+/=]+)/);if(!m)return null;try{const [name,cls,lvl,z,b,upd]=JSON.parse(decodeURIComponent(atob(m[1])));return clean({name,cls,lvl,z,b,upd,at:-1,eq:[]})}catch{return null}}
