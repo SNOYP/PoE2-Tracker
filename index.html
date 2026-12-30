@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com">
+<title>SNS // Path of Exile 2</title>
+<meta name="description" content="Бесплатный трекер Path of Exile 2 на русском: маршрут, бонусы, вещи, билды и прогресс друзей.">
+<meta property="og:title" content="SNS // трекер Path of Exile 2">
+<meta property="og:description" content="Маршрут по актам, советы по вещам, билды и прогресс друзей.">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="https://snoyp.github.io/PoE2-Tracker/icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sheen" aria-hidden="true"></div>
+<header id="deck" class="screen">
+  <a class="deck-name" href="#now"><img src="icon.png" alt="" width="34" height="34">SNS</a>
+  <div class="deck-status">// path of exile 2</div>
+  <a class="deck-link" id="gameChip" href="#game"><i class="lamp" id="gameLamp"></i><span id="gameTxt">игра не подключена</span></a>
+  <a class="deck-link" href="#friends"><i class="lamp" id="netLamp"></i><span id="netTxt">друзья</span></a>
+</header>
+
+<div id="body">
+<nav id="rail" class="screen" aria-label="Разделы">
+  <a class="nav-btn" href="#now"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>сейчас</span></a>
+  <a class="nav-btn" href="#route"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5zM9 4v13M15 6.5v13"/></svg><span>маршрут</span></a>
+  <a class="nav-btn" href="#gear"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.500-1.800 7.500-5 7.500-9.500V6z"/></svg><span>вещи</span></a>
+  <a class="nav-btn" href="#builds"><svg viewBox="0 0 24 24"><path d="M12 2.500 21 7v10l-9 4.500L3 17V7z"/><path d="M3 7l9 4.500L21 7M12 11.500V21.500"/></svg><span>билды</span></a>
+  <a class="nav-btn" href="#friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c1-3.800 3.500-5.500 6.500-5.500s5.500 1.700 6.500 5.500M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c1.800.8 3 2.500 3.500 5.200"/></svg><span>друзья</span></a>
+  <a class="nav-btn" href="#game"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg><span>игра</span></a>
+</nav>
+
+<main id="glass" class="screen"><div id="view">
+
+<section data-v="now">
+  <div class="page-head"><div><h1 id="who"></h1><div class="muted" id="whoSub"></div></div>
+    <label class="field in">Класс<select id="cls"></select></label>
+    <div class="field in">Уровень<span class="lv"><button class="btn" id="dn" aria-label="Уровень меньше">−</button><input type="text" id="lvl" inputmode="numeric" aria-label="Уровень"><button class="btn" id="up" aria-label="Уровень больше">+</button></span></div>
+  </div>
+  <div class="hero card"><div class="muted" id="nowk"></div><div class="big" id="nowt"></div><p id="nowd"></p><button class="btn primary" id="nowb">Пройдено, дальше</button></div>
+  <div class="cols">
+    <div><h2>Улучши вещи</h2><div id="nowGear" class="list"></div></div>
+    <div><h2>Пропущенные бонусы</h2><div id="miss" class="list"></div></div>
+    <div><h2>Камни умений сейчас</h2><div id="nowGems" class="list"></div></div>
+  </div>
+</section>
+
+<section data-v="route">
+  <div class="page-head"><div><h1 id="actt"></h1><div class="muted" id="actn"></div></div><button class="btn" id="only" aria-pressed="false">Только бонусы</button></div>
+  <div class="tabs" id="acts"></div>
+  <div class="list" id="zones"></div>
+</section>
+
+<section data-v="gear">
+  <div class="page-head"><div><h1>Вещи</h1><div class="muted">В игре наведи мышь на предмет, нажми Ctrl+C, потом здесь Ctrl+V.</div></div><button class="btn primary" id="pasteB">Вставить предмет</button></div>
+  <div id="pend"></div>
+  <p id="gmsg" class="note" role="status"></p>
+  <div class="gearwrap"><div class="doll" id="doll"></div><div><h2>Что улучшить первым</h2><div class="list" id="recs"></div><h2>Итого с вещей и бонусов</h2><div id="tot"></div></div></div>
+  <div id="itemv"></div>
+</section>
+
+<section data-v="builds">
+  <div class="page-head"><div><h1 id="bt"></h1><div class="muted" id="bs"></div></div><button class="btn primary" id="bmine">Играю этим</button></div>
+  <div class="tabs" id="btabs"></div>
+  <div id="bbody"></div>
+</section>
+
+<section data-v="friends">
+  <div class="page-head"><div><h1>Друзья</h1><div class="muted" id="together"></div></div></div>
+  <div class="cols two">
+    <div class="card"><h3>Твой код друга</h3><div class="code" id="fid"></div><div class="row"><button class="btn primary" id="cpLink">Скопировать приглашение</button><button class="btn" id="cpId">Только код</button></div></div>
+    <div class="card"><h3>Добавить друга</h3><div class="row"><input type="text" id="addI" placeholder="Код или ссылка" aria-label="Код друга"><button class="btn primary" id="addB">Добавить</button></div><p id="amsg" class="note" role="status">Друг должен подтвердить заявку у себя на сайте.</p></div>
+  </div>
+  <div id="reqs"></div>
+  <div class="list" id="flist" style="margin-top:14px"></div>
+  <div id="fview"></div>
+  <p class="muted small">Прогресс передаётся напрямую между браузерами, когда сайт открыт у вас обоих. В остальное время видно последнее сохранение. При прямой связи друзьям технически доступен твой IP-адрес, поэтому добавляй только знакомых.</p>
+</section>
+
+<section data-v="game">
+  <div class="page-head"><div><h1>Подключение игры</h1><div class="muted">Уровень, зоны и пассивки подтянутся сами из лога игры.</div></div></div>
+  <div class="card" id="drop">
+    <ol class="steps"><li>Нажми «Подключить игру» и выбери файл <code>LatestClient.txt</code>.</li><li>Он лежит в папке игры: <code>steamapps\common\Path of Exile 2\logs</code>.</li><li>Держи сайт открытым во время игры. Данные обновляются каждые 5 секунд.</li></ol>
+    <div class="row"><button class="btn primary big" id="link">Подключить игру</button><button class="btn" id="unlink" hidden>Отключить</button><input type="file" id="file" accept=".txt" hidden></div>
+    <label class="field" id="chw" hidden style="margin-top:14px"><span>Твой персонаж</span><select id="ch"></select></label>
+    <p id="lmsg" class="note" role="status"></p>
+    <p class="muted small">Файл читается только в твоём браузере. Сайт ничего не меняет в игре.</p>
+  </div>
+  <h2>Почему не через Steam</h2>
+  <p class="muted">Steam не хранит персонажей Path of Exile 2, а разработчики игры сейчас не принимают новые сайты для входа через свой аккаунт. Лог даёт уровень, зоны и пассивки без пароля и входа.</p>
+  <div id="paw"><h2>Взятые пассивки</h2><div class="tags" id="pas"></div></div>
+  <h2>Имя и сохранение</h2>
+  <label class="field"><span>Имя для друзей</span><input type="text" id="name" maxlength="24"></label>
+  <div class="row"><button class="btn" id="exp">Скачать копию</button><button class="btn" id="imp">Загрузить копию</button><input type="file" id="impF" accept=".json" hidden></div>
+  <p class="note" id="smsg" role="status"></p>
+  <p class="muted small">Прогресс хранится в этом браузере. Если чистишь его данные, сначала скачай копию.</p>
+</section>
+
+</div></main>
+</div>
+<footer>SNS // сделал SNOYP. Неофициальный проект игроков, не связан с Grinding Gear Games. <a id="repo" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="config.js"></script><script src="data.js"></script><script src="bases.js"></script><script src="vendor/peerjs.min.js"></script><script src="items.js"></script><script src="friends.js"></script><script src="app.js"></script>
+</body></html>
