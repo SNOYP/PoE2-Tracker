@@ -4,9 +4,19 @@ act2, act5, act6: John Martin, The Great Day of His Wrath, 1851-1853, details (W
 act3: Frederic Edwin Church, Heart of the Andes, 1859 (The Metropolitan Museum of Art, Open Access)
 act4: Arnold Bocklin, Island of the Dead, 1880 (The Metropolitan Museum of Art, Open Access)
 
+Site decoration, made from photos in the public domain or under CC0 (recoloured and cut out)
+flag.webp: stamped velvet, 17th-18th c., 2002.494 (object 230451); torn linen, ca. 1021-36 (object 448248); Venetian silk and metal thread, late 15th c. (object 230645) - The Metropolitan Museum of Art, Open Access
+frame.webp: Venetian cassetta frame, ca. 1500-1510 (1975.1.2119); rod.webp: Lombard cassetta frame, early 17th c. (1975.1.1631) - The Metropolitan Museum of Art, Open Access
+skull.webp: skull with crown, rawpixel.com image 9746058, CC0 (recoloured)
+rust.webp: rusty_metal_04 - Poly Haven, CC0
+fire.webp: John Martin, The Destruction of Sodom and Gomorrah, 1852 (Wikimedia Commons, public domain)
+ru.svg, gb.svg, de.svg: flag-icons, MIT License, Copyright (c) 2013 Panayiotis Lipiridis
+
 Icons in icons.js: game-icons.net, CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 
-Skill gem and item pictures load from web.poecdn.com and belong to Grinding Gear Games.
+The Path of Exile 2 logo (Steam), class portraits and emblems, skill gem and item pictures (web.poecdn.com, mirror repoe-fork.github.io) are loaded from their servers, are not stored in this repository and belong to Grinding Gear Games.
+
+English and German names of areas, bosses and classes: RePoE (repoe-fork.github.io/poe2), PoE2DB (poe2db.tw)
 
 Fonts: Forum, Alegreya Sans - SIL Open Font License 1.1
 
@@ -35,3 +45,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Build composition (guides.json) - put together by the authors named and linked on each build page at https://mobalytics.gg/poe-2 : Fubgun, Ronarray, DEADRABB1T, Spud the King, lundburgerr, p4wnyhof, Asmodeus, NizarGG, snoobae85, Raxxanterax, Path of Evening. The explanations on this site are original texts.
+
+RePoE for Path of Exile 2 - item, gem and stat texts, pictures: https://github.com/repoe-fork/poe2
+
+Path of Building Community (PoE2) - passive tree layout in tree.json: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 (MIT License, Copyright (c) 2016 David Gowor)

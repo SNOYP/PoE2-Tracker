@@ -3,40 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://web.poecdn.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://web.poecdn.com https://repoe-fork.github.io https://shared.akamai.steamstatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com">
 <title>Хроники изгнанника: трекер Path of Exile 2</title>
 <meta name="description" content="Бесплатный трекер Path of Exile 2 на русском: маршрут, бонусы, вещи, билды, летопись и прогресс друзей.">
 <meta property="og:title" content="Хроники изгнанника">
 <meta property="og:description" content="Трекер Path of Exile 2: маршрут, советы по вещам, билды и прогресс друзей.">
 <meta property="og:image" content="https://snoyp.github.io/PoE2-Tracker/img/act6.jpg">
 <meta name="theme-color" content="#0b0605">
-<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png?v=5"><link rel="apple-touch-icon" href="icon.png?v=5">
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<canvas id="embers" aria-hidden="true"></canvas>
 <header id="top">
-  <button id="crest" aria-label="Меню" aria-expanded="true" aria-controls="flag"><img src="icon.png" alt="" width="60" height="60"></button>
-  <a class="brand" href="#now">Хроники изгнанника<small>трекер Path of Exile 2</small></a>
+  <button id="crest" aria-label="Меню" aria-expanded="true" aria-controls="flag"><img src="icon.png?v=5" alt="" width="60" height="60"></button>
+  <a class="brand" href="#now">Хроники изгнанника<small>неофициальный трекер</small></a>
+  <a class="poe" href="https://pathofexile2.com" target="_blank" rel="noopener" title="Официальный сайт игры"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/logo.png" alt="Path of Exile 2" referrerpolicy="no-referrer"></a>
   <a class="stat" href="#game"><i class="lamp" id="gameLamp"></i><span id="gameTxt">игра не подключена</span></a>
   <a class="stat" href="#friends"><i class="lamp" id="netLamp"></i><span id="netTxt">друзья</span></a>
+  <div class="langs" role="group" aria-label="Язык"><button data-lang="ru"><img src="img/ru.svg" alt="">RU</button><button data-lang="en"><img src="img/gb.svg" alt="">EN</button><button data-lang="de"><img src="img/de.svg" alt="">DE</button></div>
 </header>
 <div id="shade"></div>
 <div id="pole" aria-hidden="true"></div>
-<div id="hang"><nav id="flag" aria-label="Разделы"><div class="cloth"><div class="weave"></div>
+<div id="hang"><nav id="flag" aria-label="Разделы"><div class="cloth">
   <a href="#now" data-i="now">Сейчас</a><a href="#route" data-i="route">Маршрут</a><a href="#gear" data-i="gear">Вещи</a><a href="#builds" data-i="builds">Билды</a><a href="#friends" data-i="friends">Друзья</a><a href="#chron" data-i="chron">Летопись</a><a href="#game" data-i="game">Игра</a>
-  <div class="sigil" id="sigil"></div></div></nav></div>
+  <img class="sigil" src="img/skull.webp" alt=""></div></nav></div>
 
 <main id="view">
 <section data-v="now">
   <div class="hero frame" id="hero"><div class="pic dead"></div><div class="pic alive"></div><div class="veil"></div>
     <div class="txt"><p class="k" id="nowk"></p><h1 id="nowt"></h1><p id="nowd"></p><button class="btn red" id="nowb">Пройдено, дальше</button></div>
     <p class="soul" id="soul"></p></div>
+  <h2>Мои персонажи</h2><div class="roster" id="roster"></div>
   <div class="me"><div class="who"><span class="emb" id="emb"></span><div><b id="who"></b><small id="whoSub"></small></div></div>
     <label class="field">Класс<select id="cls"></select></label>
     <div class="field">Уровень<span class="lv"><button class="btn" id="dn" aria-label="Уровень меньше">−</button><input type="text" id="lvl" inputmode="numeric" aria-label="Уровень"><button class="btn" id="up" aria-label="Уровень больше">+</button></span></div></div>
-  <div class="cols"><div><h2>Улучши вещи</h2><div id="nowGear" class="list"></div></div><div><h2>Взял эти бонусы?</h2><div id="miss" class="list"></div></div><div><h2>Камни для твоего уровня</h2><div id="nowGems" class="list"></div></div></div>
+  <div class="cols"><div><h2>Улучши вещи</h2><div id="nowGear" class="list"></div><p style="margin-top:12px"><a href="#builds">Рекомендованные вещи на твой уровень</a></p></div><div><h2>Взял эти бонусы?</h2><div id="miss" class="list"></div></div><div><h2>Камни для твоего уровня</h2><div id="nowGems" class="list"></div></div></div>
 </section>
 
 <section data-v="route"><div class="acts" id="acts"></div>
@@ -47,7 +49,7 @@
   <div id="pend"></div><p id="gmsg" class="note" role="status"></p>
   <div class="gearwrap"><div class="doll frame" id="doll"></div><div><h2>Что улучшить первым</h2><div class="list" id="recs"></div><h2>С вещей и бонусов</h2><div id="tot"></div></div></div><div id="itemv"></div></section>
 
-<section data-v="builds"><div class="classes" id="btabs"></div><div id="bbody"></div></section>
+<section data-v="builds"><div class="head"><div><h1>Билды</h1><p>Готовые билды известных игроков: вещи, умения и дерево на каждый этап.</p></div></div><div class="classes" id="btabs"></div><div id="bbody"></div></section>
 
 <section data-v="friends"><div class="head"><div><h1>Друзья</h1><p id="together"></p></div></div>
   <div class="cols two"><div class="card"><h3>Твой код</h3><div class="code" id="fid"></div><div class="row"><button class="btn red" id="cpLink">Скопировать приглашение</button><button class="btn" id="cpId">Только код</button></div></div>
@@ -60,14 +62,15 @@
 
 <section data-v="game"><div class="head"><div><h1>Подключить игру</h1><p>Один раз выбери файл, дальше всё подтягивается само.</p></div></div>
   <div class="card frame" id="drop"><ol class="steps"><li>Нажми «Подключить игру».</li><li>В окне открой папку игры: <code id="path">steamapps\common\Path of Exile 2\logs</code></li><li>Выбери <code>LatestClient.txt</code>.</li><li>Если браузер спросит, разреши доступ при каждом посещении. Тогда больше ничего нажимать не придётся.</li></ol>
-    <div class="row"><button class="btn red big" id="link">Подключить игру</button><button class="btn" id="unlink" hidden>Отключить</button><input type="file" id="file" accept=".txt" hidden></div>
-    <label class="field" id="chw" hidden>Твой персонаж<select id="ch"></select></label><p id="lmsg" class="note" role="status"></p>
-    <p class="fine">Файл читается только в твоём браузере. Сайт ничего не меняет в игре.</p></div>
+    <div class="row"><button class="btn red big" id="link">Подключить игру</button><button class="btn" id="unlink" hidden>Отключить</button><button class="btn" id="old">Загрузить старую историю</button><input type="file" id="file" accept=".txt" hidden></div>
+    <p id="lmsg" class="note" role="status"></p>
+    <p class="fine">Для старой истории выбери <code>Client.txt</code> из той же папки: в нём прошлые запуски и другие персонажи.</p><p class="fine">Файл читается только в твоём браузере. Сайт ничего не меняет в игре.</p></div>
   <h2>А вход через Steam?</h2><p>Он не поможет: Steam не знает твой уровень, вещи и персонажей в Path of Exile 2. Их хранит сервер игры, а он пока не выдаёт доступ новым сайтам. Поэтому данные идут из лога.</p>
   <h2>Имя и сохранение</h2><label class="field">Имя для друзей<input type="text" id="name" maxlength="24"></label>
   <div class="row"><button class="btn" id="exp">Скачать копию</button><button class="btn" id="imp">Загрузить копию</button><input type="file" id="impF" accept=".json" hidden></div><p class="note" id="smsg" role="status"></p>
   <p class="fine">Прогресс хранится в этом браузере. Если чистишь его данные, сначала скачай копию.</p></section>
-<footer>Сделал SNOYP. Неофициальный проект игроков, не связан с Grinding Gear Games. Картины: Фридрих, Мартин, Чёрч, Бёклин. <a id="repo" target="_blank" rel="noopener">GitHub</a></footer>
+<footer>Сделал SNOYP. Неофициальный проект игроков, не связан с Grinding Gear Games. Логотип, портреты и картинки вещей принадлежат Grinding Gear Games. Картины, ткань и рамы: The Met, Wikimedia Commons. Череп: rawpixel. Ржавчина: Poly Haven. <a id="repo" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="dlg" class="frame"><form method="dialog" id="nf"><h3>Новый персонаж</h3><label class="field">Имя в игре<input type="text" id="nn" maxlength="30" autocomplete="off"></label><label class="field">Класс<select id="nc"></select></label><label class="field">Уровень<input type="text" id="nl" inputmode="numeric" value="1"></label><p class="note" id="nm" role="status"></p><div class="row"><button class="btn red" value="ok">Добавить</button><button class="btn" value="no" formnovalidate>Отмена</button></div></form></dialog>
 </main>
-<script src="config.js?v=2"></script><script src="data.js?v=2"></script><script src="bases.js?v=2"></script><script src="icons.js?v=2"></script><script src="builds.js?v=2"></script><script src="vendor/peerjs.min.js?v=2"></script><script src="items.js?v=2"></script><script src="friends.js?v=2"></script><script src="app.js?v=2"></script><script src="fx.js?v=2"></script>
+<script src="i18n.js?v=5"></script><script src="config.js?v=5"></script><script src="data.js?v=5"></script><script src="bases.js?v=5"></script><script src="icons.js?v=5"></script><script src="builds.js?v=5"></script><script src="vendor/peerjs.min.js?v=5"></script><script src="items.js?v=5"></script><script src="friends.js?v=5"></script><script src="guides.js?v=5"></script><script src="app.js?v=5"></script>
 </body></html>

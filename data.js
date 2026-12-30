@@ -194,7 +194,7 @@ monk:['Монах','Glacial Cascade, Martial Artist',L+'monk',`1|Glacial Cascade
 31|Hand of Chayula|Длань Чаюлы
 31|Charged Staff|Заряженный посох
 41|Whirling Assault|Вихревой налёт`],
-sorceress:['Волшебница','Spark, потом Arc, Stormweaver',L+'sorceress',`1|Spark|Искра
+sorceress:['Чародейка','Spark, потом Arc, Stormweaver',L+'sorceress',`1|Spark|Искра
 2|Frost Bomb|Морозная бомба
 2|Flame Wall|Стена пламени
 2|Unleash|Высвобождение|Искра
@@ -215,7 +215,7 @@ druid:['Друид','Volcano, Oracle',L+'druid',`1|Volcano|Вулкан
 6|Flame Wall|Стена пламени
 41|Firestorm|Огненный шторм
 45|Fire Exposure|Восприимчивость к огню|Вулкан`],
-duelist:['Дуэлянт','Cyclone, Master-at-Arms',L+'duelist',`1|Charged Slash|Заряженный разрез
+duelist:['Дуэлянт','Cyclone, Master at Arms',L+'duelist',`1|Charged Slash|Заряженный разрез
 1|Rapid Attacks I|Быстрые атаки I|Заряженный разрез
 1|Bloodied Blade|Окровавленный клинок
 6|Intimidate|Устрашение
