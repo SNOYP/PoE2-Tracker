@@ -10,13 +10,13 @@
 <meta property="og:description" content="Трекер Path of Exile 2: маршрут, советы по вещам, билды и прогресс друзей.">
 <meta property="og:image" content="https://snoyp.github.io/PoE2-Tracker/img/act6.jpg">
 <meta name="theme-color" content="#0b0605">
-<link rel="icon" type="image/png" href="icon.png?v=5"><link rel="apple-touch-icon" href="icon.png?v=5">
+<link rel="icon" type="image/png" href="icon.png?v=6"><link rel="apple-touch-icon" href="icon.png?v=6">
 <link rel="preload" as="font" type="font/woff2" href="fonts/forum-cyrillic-400-normal.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header id="top">
-  <button id="crest" aria-label="Меню" aria-expanded="true" aria-controls="flag"><img src="icon.png?v=5" alt="" width="60" height="60"></button>
+  <button id="crest" aria-label="Меню" aria-expanded="true" aria-controls="flag"><img src="icon.png?v=6" alt="" width="60" height="60"></button>
   <a class="brand" href="#now">Хроники изгнанника<small>неофициальный трекер</small></a>
   <a class="poe" href="https://pathofexile2.com" target="_blank" rel="noopener" title="Официальный сайт игры"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/logo.png" alt="Path of Exile 2" referrerpolicy="no-referrer"></a>
   <a class="stat" href="#game"><i class="lamp" id="gameLamp"></i><span id="gameTxt">игра не подключена</span></a>
@@ -26,7 +26,7 @@
 <div id="shade"></div>
 <div id="pole" aria-hidden="true"></div>
 <div id="hang"><nav id="flag" aria-label="Разделы"><div class="cloth">
-  <a href="#now" data-i="now">Сейчас</a><a href="#route" data-i="route">Маршрут</a><a href="#gear" data-i="gear">Вещи</a><a href="#builds" data-i="builds">Билды</a><a href="#friends" data-i="friends">Друзья</a><a href="#chron" data-i="chron">Летопись</a><a href="#game" data-i="game">Игра</a>
+  <a href="#now" data-i="now">Сейчас</a><a href="#route" data-i="route">Маршрут</a><a href="#gear" data-i="gear">Вещи</a><a href="#builds" data-i="builds">Билды</a><a href="#wiki" data-i="gem">Справочник</a><a href="#friends" data-i="friends">Друзья</a><a href="#chron" data-i="chron">Летопись</a><a href="#game" data-i="game">Игра</a>
   <img class="sigil" src="img/skull.webp" alt=""></div></nav></div>
 
 <main id="view">
@@ -51,6 +51,8 @@
 
 <section data-v="builds"><div class="head"><div><h1>Билды</h1><p>Готовые билды известных игроков: вещи, умения и дерево на каждый этап.</p></div></div><div class="classes" id="btabs"></div><div id="bbody"></div></section>
 
+<section data-v="wiki"><div class="head"><div><h1>Справочник</h1><p>Все вещи, камни и валюта из игры. Ищи по имени или по свойству.</p></div></div><div class="row wbar"><label class="field">Поиск<input type="text" id="wq" placeholder="Например: скорость передвижения"></label><label class="field" id="wclsL">Вид<select id="wcls"></select></label></div><div class="row" id="wtabs"></div><div id="wbody"></div></section>
+
 <section data-v="friends"><div class="head"><div><h1>Друзья</h1><p id="together"></p></div></div>
   <div class="cols two"><div class="card"><h3>Твой код</h3><div class="code" id="fid"></div><div class="row"><button class="btn red" id="cpLink">Скопировать приглашение</button><button class="btn" id="cpId">Только код</button></div></div>
   <div class="card"><h3>Добавить друга</h3><div class="row"><input type="text" id="addI" placeholder="Код или ссылка" aria-label="Код друга"><button class="btn red" id="addB">Добавить</button></div><p id="amsg" class="note" role="status">Друг должен принять заявку у себя на сайте.</p></div></div>
@@ -72,5 +74,5 @@
 <footer>Сделал SNOYP. Неофициальный проект игроков, не связан с Grinding Gear Games. Логотип, портреты и картинки вещей принадлежат Grinding Gear Games. Картины, ткань и рамы: The Met, Wikimedia Commons. Череп: rawpixel. Ржавчина: Poly Haven. <a id="repo" target="_blank" rel="noopener">GitHub</a></footer>
 <dialog id="dlg" class="frame"><form method="dialog" id="nf"><h3>Новый персонаж</h3><label class="field">Имя в игре<input type="text" id="nn" maxlength="30" autocomplete="off"></label><label class="field">Класс<select id="nc"></select></label><label class="field">Уровень<input type="text" id="nl" inputmode="numeric" value="1"></label><p class="note" id="nm" role="status"></p><div class="row"><button class="btn red" value="ok">Добавить</button><button class="btn" value="no" formnovalidate>Отмена</button></div></form></dialog>
 </main>
-<script src="i18n.js?v=5"></script><script src="config.js?v=5"></script><script src="data.js?v=5"></script><script src="bases.js?v=5"></script><script src="icons.js?v=5"></script><script src="builds.js?v=5"></script><script src="vendor/peerjs.min.js?v=5"></script><script src="items.js?v=5"></script><script src="friends.js?v=5"></script><script src="guides.js?v=5"></script><script src="app.js?v=5"></script>
+<script src="i18n.js?v=6"></script><script src="config.js?v=6"></script><script src="data.js?v=6"></script><script src="bases.js?v=6"></script><script src="icons.js?v=6"></script><script src="builds.js?v=6"></script><script src="vendor/peerjs.min.js?v=6"></script><script src="items.js?v=6"></script><script src="friends.js?v=6"></script><script src="guides.js?v=6"></script><script src="app.js?v=6"></script>
 </body></html>

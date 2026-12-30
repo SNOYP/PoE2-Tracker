@@ -50,4 +50,4 @@ Build composition (guides.json) - put together by the authors named and linked o
 
 RePoE for Path of Exile 2 - item, gem and stat texts, pictures: https://github.com/repoe-fork/poe2
 
-Path of Building Community (PoE2) - passive tree layout in tree.json: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 (MIT License, Copyright (c) 2016 David Gowor)
+Path of Building Community (PoE2) - passive tree layout in tree.json, unique item stats in wiki.json: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 (MIT License, Copyright (c) 2016 David Gowor)

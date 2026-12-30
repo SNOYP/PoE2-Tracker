@@ -3,7 +3,7 @@ for(const k in CL)CL[k][0]=tr(CL[k][0]);
 const Z=[],B=[],ACT=RAW.map(([town,note,t],a)=>({town,note,zs:t.split('\n').map(r=>{const [ru,en,l,boss,o,bs]=r.split('|'),z={i:Z.length,a,ru,en,l:+l,boss,o:!!o,b:[]};Z.push(z);if(bs)bs.split(';;').forEach(x=>{const [n,h]=x.split('::'),b={i:B.length,z,n,h};B.push(b);z.b.push(b)});return z})}));
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='sns-poe2';
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(10))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
-const DEF={name:'',cls:'ranger',lvl:1,z:[],b:[],v:[],am:[],g:{},pas:[],at:-1,ch:'',upd:0,eq:{},fid:'',fr:[],req:[],no:[],hist:[],asc:'',gd:'',cs:{},nc:[],sw:0};
+const DEF={name:'',cls:'ranger',lvl:1,z:[],b:[],v:[],am:[],g:{},pas:[],at:-1,ch:'',upd:0,eq:{},fid:'',fr:[],req:[],no:[],hist:[],asc:'',gd:'',fv:[],cs:{},nc:[],sw:0};
 const PER=['cls','lvl','z','b','v','am','g','pas','at','ch','eq','hist','asc','gd'],per=o=>Object.fromEntries(PER.map(k=>[k,o[k]]));
 let S={...DEF},act=0,only=false,bcls='',selSlot='',pend=null,found=[],openF=null,view='now',netKey='';
 const has=(a,i)=>a.includes(i),tog=(a,i,on)=>on?(has(a,i)?a:[...a,i]):a.filter(x=>x!==i),next=s=>Z.find(z=>!z.o&&!has(s.z,z.i));
@@ -155,7 +155,8 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onclick=()=>$('impF').click();$('impF').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!CL[o.cls]||!Array.isArray(o.z))throw 0;localStorage.setItem(KEY,JSON.stringify(norm(o)));location.reload()}catch{$('smsg').textContent=tr("Это не копия прогресса трекера.")}};
 function norm(o){const n={...DEF,cs:{}};for(const k in DEF)if(o&&k in o&&typeof o[k]===typeof DEF[k]&&Array.isArray(o[k])===Array.isArray(DEF[k]))n[k]=o[k];if(!CL[n.cls])n.cls='ranger';const cs={};for(const k in n.cs){const c=n.cs[k],q=per(DEF);if(!c||!CL[c.cls])continue;for(const f of PER)if(typeof c[f]===typeof DEF[f]&&Array.isArray(c[f])===Array.isArray(DEF[f]))q[f]=c[f];cs[k]=q}n.cs=cs;if(!Z[n.at])n.at=-1;if(!/^[A-Z2-9]{10}$/.test(n.fid))n.fid=newId();n.fr=n.fr.map(f=>({...f,d:f.d&&CL[f.d.cls]?f.d:null}));n.req=n.req.filter(r=>/^[A-Z2-9]{10}$/.test(r.id));return n}
 function route(){let h=location.hash.slice(1);if(h.startsWith('add-')){$('addI').value=h.slice(4);$('amsg').textContent=tr("Тебя пригласили в друзья. Нажми «Добавить».");h='friends';history.replaceState(null,'','#friends')}
-  view=document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'now';document.querySelectorAll('[data-v]').forEach(s=>{s.hidden=s.dataset.v!==view;s.classList.toggle('swap',s.dataset.v===view)});document.querySelectorAll('.cloth a').forEach(a=>a.classList.toggle('active',a.hash==='#'+view));buildView();scrollTo(0,0)}
+  if(h.startsWith('builds/')){deep=h.split('/').slice(1);h='builds';history.replaceState(null,'','#builds')}
+  view=document.querySelector(`[data-v="${CSS.escape(h)}"]`)?h:'now';document.querySelectorAll('[data-v]').forEach(s=>{s.hidden=s.dataset.v!==view;s.classList.toggle('swap',s.dataset.v===view)});document.querySelectorAll('.cloth a').forEach(a=>a.classList.toggle('active',a.hash==='#'+view));buildView();wikiView();scrollTo(0,0)}
 addEventListener('hashchange',route);
 try{S=norm(JSON.parse(localStorage.getItem(KEY)||'null'))}catch{S=norm(null)}
 act=next(S)?.a??5;$('repo').href=CFG.repo;save(false);render();route();document.querySelectorAll('.cloth a').forEach(a=>a.insertAdjacentHTML('afterbegin',ic(a.dataset.i)));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));

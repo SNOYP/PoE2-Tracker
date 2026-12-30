@@ -13,6 +13,7 @@ A free campaign tracker for Path of Exile 2 (version 1.0). Languages: Russian, E
 - All your characters in one list, each with its own progress.
 - Gear: copy an item in the game with Ctrl+C, paste it on the site, get advice on what to upgrade.
 - 16 ready builds for ten classes: items, skills and passive tree for every stage, with rotations and tips.
+- Database of items, uniques, gems, runes and currency with search in three languages.
 - Friends: add each other by code and see progress and gear.
 
 ## Русский
@@ -24,6 +25,7 @@ A free campaign tracker for Path of Exile 2 (version 1.0). Languages: Russian, E
 - Все твои персонажи в одном списке, у каждого свой прогресс.
 - Вещи: скопируй предмет в игре через Ctrl+C, вставь на сайт и получи совет, что менять.
 - 16 готовых билдов для десяти классов: вещи, умения и дерево пассивок на каждый этап, порядок умений и советы.
+- Справочник вещей, уникальных предметов, камней, рун и валюты с поиском на трёх языках.
 - Друзья: добавляйте друг друга по коду и смотрите прогресс и вещи.
 
 Made by SNOYP. Unofficial fan project, not affiliated with or endorsed by Grinding Gear Games.
